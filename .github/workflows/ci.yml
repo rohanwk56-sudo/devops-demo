@@ -1,0 +1,20 @@
+name: Docker Compose CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+      - name: Build and start multi-container stack
+        run: docker compose up -d --build
+      - name: Wait for containers to initialize
+        run: sleep 5
+      - name: Smoke test Nginx and Backend API
+        run: |
+          curl -f http://localhost:8081/
+          curl -f http://localhost:8081/api
