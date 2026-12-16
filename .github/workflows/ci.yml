@@ -27,8 +27,8 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Tag and push backend image to ghcr.io
         run: |
-          IMAGE_NAME=ghcr.io/${{ github.repository_owner }}/devops-demo-backend
-          docker tag devops-demo-backend:latest $IMAGE_NAME:latest
-          docker tag devops-demo-backend:latest $IMAGE_NAME:${{ github.sha }}
-          docker push $IMAGE_NAME:latest
-          docker push $IMAGE_NAME:${{ github.sha }}
+          IMAGE_NAME="ghcr.io/${{ github.repository_owner }}/devops-demo-backend"
+          docker tag devops-demo-backend:latest "${IMAGE_NAME}:latest"
+          docker tag devops-demo-backend:latest "${IMAGE_NAME}:${{ github.sha }}"
+          docker push "${IMAGE_NAME}:latest"
+          docker push "${IMAGE_NAME}:${{ github.sha }}"
